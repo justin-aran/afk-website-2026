@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Away From Keyboard 2026 | CCIS Student Council</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      /* FONT DEFINITIONS */
+      @font-face {
+        font-family: "Magic Retro";
+        src:
+          url("fonts/MagicRetro.ttf") format("truetype"),
+          url("./fonts/MagicRetro.ttf") format("truetype");
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Gilroy-Bold";
+        src:
+          url("fonts/Gilroy-Bold.ttf") format("truetype"),
+          url("./fonts/Gilroy-Bold.ttf") format("truetype");
+        font-display: swap;
+      }
+
+      /* PREMIUM GLOBAL STYLES */
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #ffffff;
+        color: #1a0f00;
+        font-family: "Gilroy-Bold", sans-serif;
+        margin: 0;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* REVEAL ON SCROLL ANIMATIONS */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* LOADING SCREEN SYSTEM - STRICT 5s */
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s;
+      }
+      .loader-logo {
+        width: 150px;
+        animation: pulse 2s infinite ease-in-out;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.7;
+        }
+      }
+      .loader-bar {
+        width: 200px;
+        height: 4px;
+        background: #f3f4f6;
+        border-radius: 10px;
+        margin-top: 20px;
+        overflow: hidden;
+      }
+      .loader-progress {
+        width: 0%;
+        height: 100%;
+        background: #ea580c;
+        animation: load 5s forwards linear;
+      }
+      @keyframes load {
+        to {
+          width: 100%;
+        }
+      }
+
+      /* DESIGN OVERLAYS */
+      .banderitas {
+        position: fixed;
+        width: 320px;
+        z-index: 5500;
+        pointer-events: none;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+      }
+      .banderitas-left {
+        top: -40px;
+        left: -80px;
+        transform: rotate(-25deg);
+      }
+      .banderitas-right {
+        top: -40px;
+        right: -80px;
+        transform: rotate(25deg);
+      }
+
+      .petal {
+        position: fixed;
+        background: linear-gradient(135deg, #ff8c00, #ffd700);
+        border-radius: 150% 0 150% 0;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0.4;
+        animation: float-petal 12s linear infinite;
+      }
+      @keyframes float-petal {
+        0% {
+          transform: translateY(-10vh) translateX(0) rotate(0deg);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(110vh) translateX(200px) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* NAVIGATION */
+      .floating-nav {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 1100px;
+        z-index: 7000;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+      }
+      body.event-active .floating-nav {
+        display: none !important;
+      }
+      .nav-link {
+        position: relative;
+        font-size: 1.25rem;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: #ea580c;
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* TITLES */
+      .interactive-title {
+        position: relative;
+        display: inline-block;
+        transition:
+          transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+          text-shadow 0.3s ease;
+        color: #ff8c00;
+        z-index: 10;
+        text-shadow:
+          0 0 20px rgba(255, 255, 255, 1),
+          0 0 10px rgba(255, 255, 255, 0.8);
+      }
+      .interactive-title:hover {
+        text-shadow: none;
+      }
+      .interactive-title::before {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle 220px at var(--x, 50%) var(--y, 50%),
+          #ff4500 0%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .interactive-title:hover::before {
+        opacity: 1;
+      }
+
+      /* INFINITE SCROLLING GALLERY */
+      .marquee-container {
+        overflow: hidden;
+        display: flex;
+        width: 100%;
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 15%,
+          black 85%,
+          transparent
+        );
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          black 15%,
+          black 85%,
+          transparent
+        );
+      }
+      .marquee-content {
+        display: flex;
+        flex-shrink: 0;
+        gap: 20px;
+        padding: 10px 0;
+      }
+      .animate-right {
+        animation: scroll-right 35s linear infinite;
+      }
+      .animate-left {
+        animation: scroll-left 35s linear infinite;
+      }
+      @keyframes scroll-left {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes scroll-right {
+        0% {
+          transform: translateX(-50%);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+      .gallery-img {
+        width: 280px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        flex-shrink: 0;
+      }
+
+      /* BACKGROUND DESIGN */
+      .grid-overlay {
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+        z-index: -2;
+        pointer-events: none;
+      }
+      .mesh-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+        background:
+          radial-gradient(circle at 80% 30%, #ffd700 0%, transparent 45%),
+          radial-gradient(circle at 15% 15%, #ff8c00 0%, transparent 45%),
+          radial-gradient(circle at 85% 85%, #ff4500 0%, transparent 40%),
+          radial-gradient(circle at 20% 75%, #ff9d00 0%, transparent 35%);
+        filter: blur(110px);
+      }
+      .pylon-faded {
+        mask-image: linear-gradient(to bottom, black 50%, transparent 95%);
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          black 50%,
+          transparent 95%
+        );
+      }
+
+      /* CARDS & ACCORDIONS */
+      .activity-card {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(15px);
+        border: 2.5px solid transparent;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .activity-card:hover {
+        border-color: #ea580c;
+        box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.2);
+      }
+
+      #event-view {
+        position: fixed;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 6500;
+        overflow-y: auto;
+        transition: top 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+      }
+      #event-view.active {
+        top: 0;
+      }
+      .event-bg-overlay {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+        filter: blur(15px);
+        z-index: -1;
+      }
+
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+      }
+      .accordion-item.active .accordion-content {
+        max-height: 5000px;
+        padding-bottom: 1.5rem;
+        transition: max-height 0.6s ease-in;
+      }
+
+      /* FONT CLASSES */
+      .magic-retro {
+        font-family: "Magic Retro", cursive !important;
+      }
+      .gilroy {
+        font-family: "Gilroy-Bold", sans-serif !important;
+      }
+      .criteria-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      .criteria-table th,
+      .criteria-table td {
+        padding: 12px;
+        border: 1px solid #ea580c;
+        text-align: left;
+        font-size: 0.85rem;
+      }
+
+      /* COUNTDOWN STYLING */
+      .countdown-container {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+      .countdown-box {
+        background: #ea580c;
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        min-width: 60px;
+        text-align: center;
+      }
+      .countdown-val {
+        font-size: 1.5rem;
+        font-weight: 800;
+        display: block;
+      }
+      .countdown-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* UI TOOLS */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #ea580c;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s ease;
+      }
+      .back-to-top.visible {
+        display: flex;
+      }
+
+      /* TABLET & MOBILE RESPONSIVENESS */
+      @media (max-width: 1024px) {
+        .magic-retro {
+          font-family: "Bungee", cursive !important;
+        }
+        #about .max-w-7xl,
+        #contact .max-w-6xl,
+        .grid-cols-2 {
+          flex-direction: column !important;
+          display: flex;
+        }
+        header,
+        section {
+          padding-left: 20px !important;
+          padding-right: 20px !important;
+        }
+        .gallery-img {
+          width: 240px;
+          height: 160px;
+        }
+        .floating-nav {
+          width: 95%;
+        }
+        .mobile-hide-asset {
+          display: none !important;
+        }
+        .interactive-title {
+          font-size: 3.2rem !important;
+          line-height: 1.1;
+          text-align: center;
+        }
+        #hero-title {
+          display: block;
+          width: 100%;
+        }
+        #about {
+          padding-top: 1rem;
+          gap: 0.5rem;
+        }
+        #about .w-full.md\:w-1/2 {
+          width: 100% !important;
+          text-align: center;
+        }
+        #event-data h2 {
+          font-size: 2.1rem !important;
+          line-height: 1.1;
+        }
+        #event-data h3 {
+          font-size: 1.6rem !important;
+        }
+        #event-data .gilroy {
+          font-size: 0.82rem !important;
+          line-height: 1.4;
+        }
+        #event-data .accordion-item span {
+          font-size: 0.9rem !important;
+        }
+        #event-data .accordion-content {
+          font-size: 0.8rem !important;
+          line-height: 1.5;
+        }
+        .countdown-container {
+          gap: 0.5rem;
+        }
+        .countdown-box {
+          min-width: 50px;
+          padding: 0.4rem;
+        }
+        .countdown-val {
+          font-size: 1.1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loading-screen">
+      <img src="logos/flower afk.webp" class="loader-logo" alt="AFK Flower" />
+      <h2 class="magic-retro text-2xl text-orange-600 mt-4 text-center px-4">
+        Are you ready to go AFK?
+      </h2>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <div class="mesh-bg"></div>
+    <div class="grid-overlay"></div>
+    <img src="design/banderitas.webp" class="banderitas banderitas-left" />
+    <img src="design/banderitas.webp" class="banderitas banderitas-right" />
+
+    <div
+      class="petal"
+      style="left: 10%; width: 25px; animation-delay: 0s"
+    ></div>
+    <div
+      class="petal"
+      style="left: 35%; width: 18px; animation-delay: 2s"
+    ></div>
+    <div
+      class="petal"
+      style="left: 60%; width: 22px; animation-delay: 4s"
+    ></div>
+    <div
+      class="petal"
+      style="left: 85%; width: 20px; animation-delay: 1s"
+    ></div>
+
+    <div class="back-to-top" id="scrollTopBtn" onclick="handleScrollToTop()">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <nav
+      class="floating-nav px-8 py-4 flex justify-between items-center rounded-full"
+    >
+      <div class="flex items-center space-x-3">
+        <img src="logos/afk.webp" class="h-10" />
+        <div class="text-xl md:text-2xl font-bold text-orange-600 gilroy">
+          AFK 2026
+        </div>
+      </div>
+      <div
+        class="hidden md:flex space-x-8 gilroy uppercase font-bold text-orange-900/70"
+      >
+        <a
+          href="javascript:void(0)"
+          onclick="
+            closeEvent();
+            window.scrollTo(0, 0);
+          "
+          class="nav-link"
+          >Home</a
+        >
+        <a href="#events" class="nav-link" onclick="closeEvent()">Events</a>
+        <a href="#about" class="nav-link" onclick="closeEvent()">About Us</a>
+        <a href="#contact" class="nav-link" onclick="closeEvent()">Contact</a>
+      </div>
+      <a
+        href="#events"
+        class="bg-orange-600 text-white px-4 md:px-6 py-2 rounded-full font-bold hover:bg-black transition text-sm md:text-base"
+        >REGISTER</a
+      >
+    </nav>
+
+    <div id="main-content">
+      <header
+        class="relative flex flex-col items-center justify-center px-6 md:px-10 text-center pt-32 pb-6 overflow-hidden"
+      >
+        <div class="flex items-center justify-center space-x-4 mb-4 reveal">
+          <p
+            class="gilroy text-[10px] md:text-sm uppercase tracking-[0.3em] text-orange-900/60"
+          >
+            an event powered by PUP CCIS Student Council
+          </p>
+          <img
+            src="logos/ccis.webp"
+            class="h-8 md:h-10 w-auto mobile-hide-asset"
+          />
+        </div>
+
+        <div
+          class="bg-gradient-to-r from-orange-500 to-orange-700 px-6 md:px-8 py-2 md:py-3 rounded-full border border-orange-400 mb-8 backdrop-blur-md shadow-lg reveal"
+        >
+          <h2 class="magic-retro text-sm md:text-xl text-white/90">
+            Away From Keyboard 2026:
+          </h2>
+        </div>
+
+        <h1
+          class="magic-retro text-5xl md:text-9xl interactive-title leading-[0.95] reveal"
+          id="hero-title"
+          data-text="A New Beginning with CCIS"
+        >
+          A New Beginning <br />
+          with CCIS
+        </h1>
+
+        <div
+          class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-12 mt-10 text-orange-900/80 reveal"
+        >
+          <div class="flex items-center space-x-3">
+            <img
+              src="logos/location.png"
+              class="h-5 md:h-6 mobile-hide-asset"
+            />
+            <p
+              class="gilroy text-xs md:text-sm font-bold uppercase tracking-widest text-center md:text-left"
+            >
+              Bulwagang Balagtas, Bulwagang Bonifacio,
+              <br class="hidden md:block" />
+              & Claro M. Recto Hall
+            </p>
+          </div>
+          <div class="flex items-center space-x-3">
+            <img src="logos/date.png" class="h-5 md:h-6 mobile-hide-asset" />
+            <p
+              class="gilroy text-xs md:text-sm font-bold uppercase tracking-widest text-center"
+            >
+              May 13-15 & 18-19, 2026
+            </p>
+          </div>
+        </div>
+
+        <div class="flex space-x-4 mt-12 mb-16 reveal">
+          <a
+            href="#events"
+            class="bg-orange-600 text-white px-8 md:px-12 py-3 md:py-4 rounded-xl font-bold uppercase shadow-xl hover:bg-black transition text-sm md:text-base"
+            >Register Now</a
+          >
+          <a
+            href="#contact"
+            class="bg-white/50 backdrop-blur-sm px-8 md:px-12 py-3 md:py-4 rounded-xl font-bold uppercase border-2 border-orange-600 text-orange-600 hover:bg-orange-50 transition text-sm md:text-base"
+            >Contact Us</a
+          >
+        </div>
+
+        <div class="w-full max-w-7xl mx-auto space-y-6 reveal">
+          <div class="marquee-container">
+            <div class="marquee-content animate-right">
+              <img src="design/afk_prev1.jpg" class="gallery-img" /><img
+                src="design/afk_prev2.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev3.jpg" class="gallery-img" /><img
+                src="design/afk_prev4.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev5.jpg" class="gallery-img" />
+              <img src="design/afk_prev1.jpg" class="gallery-img" /><img
+                src="design/afk_prev2.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev3.jpg" class="gallery-img" /><img
+                src="design/afk_prev4.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev5.jpg" class="gallery-img" />
+            </div>
+          </div>
+          <div class="marquee-container">
+            <div class="marquee-content animate-left">
+              <img src="design/afk_prev6.jpg" class="gallery-img" /><img
+                src="design/afk_prev7.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev8.jpg" class="gallery-img" /><img
+                src="design/afk_prev9.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev10.jpg" class="gallery-img" />
+              <img src="design/afk_prev6.jpg" class="gallery-img" /><img
+                src="design/afk_prev7.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev8.jpg" class="gallery-img" /><img
+                src="design/afk_prev9.jpg"
+                class="gallery-img"
+              /><img src="design/afk_prev10.jpg" class="gallery-img" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="events" class="py-12 border-t border-black/5 reveal">
+        <div class="px-6 md:px-10 mb-8 flex items-center gap-4">
+          <div
+            style="
+              height: 1px;
+              flex-grow: 1;
+              background: linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.1),
+                transparent
+              );
+            "
+          ></div>
+          <h3 class="magic-retro text-3xl md:text-5xl shrink-0 text-orange-600">
+            Discover AFK
+          </h3>
+          <div
+            style="
+              height: 1px;
+              flex-grow: 1;
+              background: linear-gradient(
+                270deg,
+                rgba(0, 0, 0, 0.1),
+                transparent
+              );
+            "
+          ></div>
+        </div>
+        <div
+          class="max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+        >
+          <div class="activity-card p-6 rounded-[2.5rem] flex flex-col reveal">
+            <div class="h-48 bg-orange-100 rounded-3xl mb-4 overflow-hidden">
+              <img
+                src="design/laro_ng_lahi.jpg"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h4 class="text-2xl magic-retro text-orange-600 mb-2">
+              Laro Ng Lahi
+            </h4>
+            <button
+              onclick="openEvent('laro', 'design/laro_ng_lahi.jpg')"
+              class="bg-orange-600 text-white py-3 rounded-xl font-bold uppercase text-sm mt-auto hover:bg-black transition"
+            >
+              Join Here
+            </button>
+          </div>
+          <div class="activity-card p-6 rounded-[2.5rem] flex flex-col reveal">
+            <div class="h-48 bg-orange-100 rounded-3xl mb-4 overflow-hidden">
+              <img
+                src="design/digital_art.jpg"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h4 class="text-2xl magic-retro text-orange-600 mb-2">
+              Digital Art Competition
+            </h4>
+            <button
+              onclick="openEvent('digital', 'design/digital_art.jpg')"
+              class="bg-orange-600 text-white py-3 rounded-xl font-bold uppercase text-sm mt-auto hover:bg-black transition"
+            >
+              Join Here
+            </button>
+          </div>
+          <div class="activity-card p-6 rounded-[2.5rem] flex flex-col reveal">
+            <div class="h-48 bg-orange-100 rounded-3xl mb-4 overflow-hidden">
+              <img
+                src="design/ideathon.jpg"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h4 class="text-2xl magic-retro text-orange-600 mb-2">
+              Ideathon: Advancing ICT&nbsp;&nbsp;for the People
+            </h4>
+            <button
+              onclick="openEvent('ideathon', 'design/ideathon.jpg')"
+              class="bg-orange-600 text-white py-3 rounded-xl font-bold uppercase text-sm mt-auto hover:bg-black transition"
+            >
+              Join Here
+            </button>
+          </div>
+          <div class="activity-card p-6 rounded-[2.5rem] flex flex-col reveal">
+            <div class="h-48 bg-orange-100 rounded-3xl mb-4 overflow-hidden">
+              <img
+                src="design/esports.jpg"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h4 class="text-2xl magic-retro text-orange-600 mb-2">
+              ESports Tournament
+            </h4>
+            <button
+              onclick="openEvent('esports', 'design/esports.jpg')"
+              class="bg-orange-600 text-white py-3 rounded-xl font-bold uppercase text-sm mt-auto hover:bg-black transition"
+            >
+              Join Here
+            </button>
+          </div>
+          <div class="activity-card p-6 rounded-[2.5rem] flex flex-col reveal">
+            <div class="h-48 bg-orange-100 rounded-3xl mb-4 overflow-hidden">
+              <img
+                src="design/battle_bands.jpg"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h4 class="text-2xl magic-retro text-orange-600 mb-2">
+              Battle of the Bands
+            </h4>
+            <button
+              onclick="openEvent('bands', 'design/battle_bands.jpg')"
+              class="bg-orange-600 text-white py-3 rounded-xl font-bold uppercase text-sm mt-auto hover:bg-black transition"
+            >
+              Join Here
+            </button>
+          </div>
+          <div class="activity-card p-6 rounded-[2.5rem] flex flex-col reveal">
+            <div class="h-48 bg-orange-100 rounded-3xl mb-4 overflow-hidden">
+              <img
+                src="design/table_games.jpg"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h4 class="text-2xl magic-retro text-orange-600 mb-2">
+              Table Games
+            </h4>
+            <button
+              onclick="openEvent('table', 'design/table_games.jpg')"
+              class="bg-orange-600 text-white py-3 rounded-xl font-bold uppercase text-sm mt-auto hover:bg-black transition"
+            >
+              Join Here
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="py-6 md:py-8 border-t border-black/5 reveal">
+        <div
+          class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12 px-6 md:px-10"
+        >
+          <div class="w-full md:w-1/2 overflow-hidden reveal">
+            <img
+              src="design/pylon.webp"
+              class="w-full pylon-faded shadow-none"
+            />
+          </div>
+          <div class="w-full md:w-1/2 reveal">
+            <h3
+              class="magic-retro text-5xl md:text-6xl mb-4 md:mb-6 text-orange-600"
+            >
+              About Us
+            </h3>
+            <p
+              class="gilroy text-base md:text-lg text-orange-900/80 leading-relaxed"
+            >
+              AFK 2026, organized by the PUP College of Computer and Information
+              Sciences Student Council, is an initiative that encourages
+              students to step away from digital devices and cultivate
+              meaningful, face-to-face connections. Scheduled as a five-day
+              event from May 13 to 15 and May 18 to 19, 2026, it offers students
+              a timely opportunity to unwind and engage through leisure and
+              community-building activities.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="py-6 md:py-8 border-t border-black/5 reveal">
+        <div
+          class="max-w-6xl mx-auto px-6 md:px-10 flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-center"
+        >
+          <div class="flex flex-col items-center reveal">
+            <h3 class="magic-retro text-5xl md:text-6xl text-orange-600 mb-4">
+              Get in Touch
+            </h3>
+            <p class="gilroy text-lg md:text-xl text-orange-900/70 italic mb-6">
+              If you're not allergic to awesomeness, then let's talk about AFK
+            </p>
+            <div
+              class="flex gap-6 items-center text-4xl md:text-5xl text-orange-600"
+            >
+              <a
+                href="https://www.facebook.com/share/1DSPrYbqst/"
+                target="_blank"
+                ><i class="fab fa-facebook hover:scale-110 transition"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/pupccisafk?igsh=Mzhqa2Jka2Nxczc4"
+                target="_blank"
+                ><i class="fab fa-instagram hover:scale-110 transition"></i
+              ></a>
+              <a href="mailto:thepupccisafk@gmail.com"
+                ><img
+                  src="logos/email.png"
+                  class="h-10 md:h-12 w-auto hover:scale-110 transition"
+                  alt="Email Icon"
+              /></a>
+            </div>
+          </div>
+          <div class="flex justify-center reveal">
+            <img
+              src="logos/flower afk.webp"
+              class="w-48 md:w-64 h-auto drop-shadow-xl"
+              alt="AFK Flower Logo"
+            />
+          </div>
+        </div>
+      </section>
+
+      <footer
+        class="py-6 md:py-8 border-t border-black/5 text-center gilroy bg-orange-50/30 reveal"
+      >
+        <div class="flex flex-col items-center space-y-1 md:space-y-2 px-6">
+          <p
+            class="text-orange-900 font-bold text-base md:text-lg uppercase tracking-widest leading-none"
+          >
+            © 2026 PUP CCIS Student Council
+          </p>
+          <p
+            class="text-orange-600 font-bold text-sm md:text-base leading-none"
+          >
+            thepupccisafk@gmail.com
+          </p>
+          <div class="h-px w-16 md:w-24 bg-orange-200 my-1 md:my-2"></div>
+          <p
+            class="italic text-orange-900/50 text-[10px] md:text-xs tracking-tighter uppercase leading-none"
+          >
+            Dare to be Bold. Dare to Fight. Dare to Serve.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <div id="event-view">
+      <div class="event-bg-overlay" id="event-bg"></div>
+      <div
+        class="pt-24 md:pt-32 px-6 md:px-10 pb-20 max-w-6xl mx-auto relative"
+      >
+        <button
+          onclick="closeEvent()"
+          class="text-orange-600 font-bold mb-8 md:mb-12 uppercase flex items-center hover:-translate-x-2 transition bg-white/80 px-4 py-2 rounded-full border border-orange-100 shadow-sm text-sm md:text-base"
+        >
+          <i class="fas fa-arrow-left mr-2"></i> Back to Home
+        </button>
+        <div id="event-data"></div>
+      </div>
+    </div>
+
+    <script>
+      /* FIXED LOADING SCREEN DISMISSAL */
+      setTimeout(function () {
+        const loader = document.getElementById("loading-screen");
+        if (loader) {
+          loader.style.opacity = "0";
+          setTimeout(() => {
+            loader.style.visibility = "hidden";
+          }, 800);
+        }
+      }, 5000);
+
+      /* PREMIUM REVEAL ON SCROLL */
+      const reveals = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("active");
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => revealObserver.observe(el));
+
+      /* EVENT DATA (OFFICIAL MECHANICS) */
+      const eventInfo = {
+        laro: {
+          title: "Laro Ng Lahi",
+          regLink: "https://forms.gle/ZdGuqwkKqMHRZMWT7",
+          desc: "Highlights traditional Filipino games that emphasize teamwork, strategy, and cultural appreciation. These activities promote camaraderie and sportsmanship among participants while engaging in classic Filipino recreational pastimes.",
+          sections: [
+            {
+              label: "General Format",
+              content:
+                '● All participants must be bonafide and currently enrolled students of CCIS at PUP Manila.<br>● Members are permitted to form a team regardless of specific program, year, or section.<br>● Knockout system: only winning teams advance.<br>● Total 8 teams, with 5 members each.<br>● A "Battle for Third" will be held between Semifinal losers.',
+            },
+            {
+              label: "Game Draw Mechanic",
+              content:
+                "● Coin toss participation between team captains before matches.<br>● Winner earns right to randomly pick from pool of 7 games.<br>● Games Pool: Chinese Garter, Patintero, Batuhan Bola, Sekyu (Agawan Base), Sack Race, Jackstone, and Calamansi Relay.<br>● No re-rolls allowed.",
+            },
+            {
+              label: "Win Conditions",
+              content:
+                "● <b>Patintero:</b> Most successful cross-overs in two 2-min halves. Tiebreak: 1-min Golden Goal.<br>● <b>Sekyu:</b> First to touch opponent's base or tag all opponents.<br>● <b>Batuhan Bola:</b> 3-min limit; team with most players remaining wins.<br>● <b>Relays (Sack/Calamansi):</b> First team to have all members finish the course.<br>● <b>Jackstone:</b> Relay sequence (Onesies to Exhibition) completion.",
+            },
+            {
+              label: "Scoring & Conduct",
+              content:
+                "● Win: 5 Points. Loss: 3 Points.<br>● No substitutions permitted once match starts.<br>● Intentional physical contact beyond rules results in warning/foul.<br>● Cheating results in immediate disqualification.<br>● Marshal's decision is final.",
+            },
+          ],
+        },
+        digital: {
+          title: "Digital Art Competition",
+          regLink: "https://forms.gle/j3ZjqVJAitKebagu6",
+          desc: "Showcases digital artistic skills creating original artworks reflecting technology, education, or social issues. Proper competition is face-to-face modality.",
+          sections: [
+            {
+              label: "Mechanics",
+              content:
+                "● Bring Your Own Device convenience.<br>● Use exclusively mobile/tablet apps (Ibis Paint, Procreate, Autodesk, etc.).<br>● Use of online assets results in point deduction.<br>● Time: 1 hour and 30 minutes.<br>● Submit project file for verification.",
+            },
+            {
+              label: "Technical Specs",
+              content:
+                "● Size: A3 (11.7 x 16.5 inches / 3508 x 4961 pixels).<br>● Resolution: 300 DPI.<br>● Max Size: 30MB; Format: .png.",
+            },
+            {
+              label: "Rules & Social Media",
+              content:
+                "● AI Art is STRICTLY PROHIBITED.<br>● All work must be original within the period.<br>● Submission via GDrive link.<br>● Facebook Reactions: Share (+5), Heart (+3), Like (+1). Counted until announced deadline.",
+            },
+            {
+              label: "Judging Criteria",
+              content:
+                "<table class='criteria-table'><tr><td>Relevance to Theme</td><td>30%</td></tr><tr><td>Originality/Innovation</td><td>25%</td></tr><tr><td>Technical Execution</td><td>25%</td></tr><tr><td>Overall Impact</td><td>10%</td></tr><tr><td>Social Media Engagement</td><td>10%</td></tr></table>",
+            },
+          ],
+        },
+        ideathon: {
+          title: "Ideathon: Advancing ICT",
+          regLink: "https://forms.gle/F9S8f56LKubgoH5p7",
+          desc: "Teams of 8 brainstorm systemic/technical solutions focusing on innovation and inclusivity for industry problems.",
+          sections: [
+            {
+              label: "Day 1: Ideation Phase",
+              content:
+                "● Problem statement presented at start.<br>● Teams have 2.5 hours to develop technical solutions.<br>● Focus: Inclusivity, accessibility, and solving equity gaps.<br>● Deliverables: Pitch deck with diagrams/UI prototypes.",
+            },
+            {
+              label: "AI Authenticity Mandate",
+              content:
+                "● AI permitted as collaborative tool if declared at end.<br>● Aha! moments and unique logic must be human-centric.<br>● Facilitators conduct logic spot checks.",
+            },
+            {
+              label: "Day 2: Pitching Championship",
+              content:
+                "● 10-min Pitch Presentation (Strictly enforced).<br>● 5-min Q&A Session for judges.<br>● Team cohesion and technical understanding assessed.",
+            },
+            {
+              label: "Judging Framework",
+              content:
+                "<table class='criteria-table'><tr><td>Innovation</td><td>30%</td></tr><tr><td>Feasibility</td><td>25%</td></tr><tr><td>Social Impact</td><td>25%</td></tr><tr><td>Inclusivity</td><td>20%</td></tr></table>",
+            },
+            {
+              label: "Awards",
+              content:
+                "● Overall Champions: Top 3 Teams.<br>● Special: Best Presentation, Most Creative Solution, CCISkolars Choice Award.",
+            },
+          ],
+        },
+        esports: {
+          title: "ESports Tournament",
+          regLink: "https://forms.gle/yNzwTVD3Mg7vgAZy7",
+          desc: "Competitive online tournaments promoting stratégic thinking and sportsmanship across League of Legends, Valorant, and Mobile Legends.",
+          sections: [
+            {
+              label: "General Format",
+              content:
+                "● ALL matches ONLINE only.<br>● Teams: 5 main + 1 substitute.<br>● Brackets: Bo1, Bo3, or Bo5.<br>● Team Captain orientation mandatory.",
+            },
+            {
+              label: "Integrity Rules",
+              content:
+                "● No smurfing, scripting, or 3rd party apps.<br>● 30-min early check-in requirement.<br>● Strike system: 2 warnings; 3rd is immediate DQ.<br>● Pause Limit: 10 minutes total per match.",
+            },
+            {
+              label: "League of Legends",
+              content:
+                "● Soft Fearless Draft method.<br>● Physical ID + Face verification via Discord check-in.<br>● screenshot verification by moderator.",
+            },
+            {
+              label: "Valorant Rules",
+              content:
+                "● Map selection: Wheel of Names randomization.<br>● Side determined by coin toss.<br>● Teabagging strictly prohibited.",
+            },
+            {
+              label: "Mobile Legends",
+              content:
+                "● Elims/Semis Bo1; Finals Bo3.<br>● Emotes/Recalls limited to once only.<br>● Foul system: 2 fouls result in DQ.",
+            },
+          ],
+        },
+        bands: {
+          title: "Battle of the Bands",
+          regLink: "https://forms.gle/p4a28Fdd57DTSbTFA",
+          desc: "Three-phase musical competition for CCIS bands emphasizing technical mastery and unique arrangement.",
+          sections: [
+            {
+              label: "Battle Structure",
+              content:
+                "● ELIMINATION: One cover song of choice.<br>● SHOWDOWN: New cover; scores reset.<br>● ULTIMATE STAGE: Choice piece + Organizers' Choice song.",
+            },
+            {
+              label: "Performance Logistics",
+              content:
+                "● Total time: 15 mins (including transitions).<br>● Setup/Sound Check: 5-10 mins.<br>● Penalty: 0.5 pts deduction per 30s overtime.<br>● Bands provide own instruments and gear.",
+            },
+            {
+              label: "Judging Criteria",
+              content:
+                "<table class='criteria-table'><tr><td>Musicality/Skill</td><td>35%</td></tr><tr><td>Originality</td><td>30%</td></tr><tr><td>Stage Presence</td><td>25%</td></tr><tr><td>Audience Engagement</td><td>10%</td></tr></table>",
+            },
+            {
+              label: "Awards",
+              content:
+                "● Top 3 Finalists prizes.<br>● Specialty: Best Vocalist, Guitar, Bass, Drums, Cover Song.<br>● Students' Choicepopularity award.",
+            },
+          ],
+        },
+        table: {
+          title: "Table Games",
+          regLink: "https://forms.gle/2ZT6cK4AJBJtB7V59",
+          desc: " estratégico matches in Chess, Sudoku, and Rubik's Cube. Top 3 in each receive certificates and prizes.",
+          sections: [
+            {
+              label: "Chess (Rapid)",
+              content:
+                "● Format: Single-elimination.<br>● Time: 15 mins Rapid format (FIDE rules).<br>● Tiebreak: 5-min Blitz match.<br>● No electronic devices permitted.",
+            },
+            {
+              label: "Sudoku Mechanics",
+              content:
+                "● 15 mins max per puzzle.<br>● Head-to-head bracket (Top 8 to Final 2).<br>● tiebreaker: mini 4x4 or 6x6 Sudoku.<br>● Criteria: Accuracy, Time, Error Count.",
+            },
+            {
+              label: "Rubik's Cube",
+              content:
+                "● Individual time trials; staff scrambles cube.<br>● 1-min inspection time.<br>● Best of 2-3 attempts recorded.<br>● Misalignment results in penalty/DNF.",
+            },
+            {
+              label: "General Guidelines",
+              content:
+                "● Register at booth before start.<br>● All winners awarded same day.<br>● Judges' decisions final.",
+            },
+          ],
+        },
+      };
+
+      let timerInterval;
+
+      function openEvent(id, img) {
+        const d = eventInfo[id];
+        const ev = document.getElementById("event-view");
+        document.getElementById("event-bg").style.backgroundImage =
+          `url(${img})`;
+
+        let html = `
+          <h2 class="magic-retro text-4xl md:text-7xl text-orange-600 mb-8 bg-white/60 p-4 rounded-xl inline-block border border-orange-100">${d.title}</h2>
+          <div class="activity-card p-6 md:p-8 rounded-[3rem] mb-12 text-center" style="background:rgba(255,255,255,0.85); border-color:#ea580c">
+            <p class="text-red-600 font-bold text-xl md:text-2xl uppercase mb-2">Registration Closes In:</p>
+            <div id="deadline-timer" class="countdown-container"></div>
+            <p class="text-orange-900/60 font-bold text-sm mb-6">Cutoff: May 9, 2026 @ 11:59 PM</p>
+            <a href="${d.regLink}" target="_blank" class="bg-orange-600 text-white px-8 md:px-12 py-3 md:py-4 rounded-xl font-bold inline-block uppercase shadow-lg hover:bg-black transition text-sm md:text-lg">Register via Google Forms</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
+            <div class="activity-card p-6 md:p-8 rounded-3xl" style="background:rgba(255,255,255,0.85); border-color:#ea580c">
+              <h3 class="magic-retro text-2xl md:text-4xl mb-4 text-orange-600">Overview</h3>
+              <div class="gilroy text-orange-900/70 leading-relaxed">${d.desc}</div>
+            </div>
+            <div class="space-y-4">
+              ${d.sections
+                .map(
+                  (s, idx) => `
+                <div class="accordion-item activity-card rounded-2xl" id="acc-${idx}" style="background:rgba(255,255,255,0.85); border-color:#ea580c">
+                  <div class="p-4 md:p-6 font-bold text-orange-600 uppercase flex justify-between cursor-pointer items-center" onclick="toggleAccordion('acc-${idx}')">
+                    <span>${s.label}</span><i class="fas fa-chevron-down"></i>
+                  </div>
+                  <div class="accordion-content px-4 md:px-6 text-orange-900/60 leading-relaxed">${s.content}</div>
+                </div>`,
+                )
+                .join("")}
+            </div>
+          </div>`;
+
+        document.getElementById("event-data").innerHTML = html;
+        ev.classList.add("active");
+        document.body.style.overflow = "hidden";
+        document.body.classList.add("event-active");
+        startCountdown();
+      }
+
+      function startCountdown() {
+        const deadline = new Date("May 9, 2026 23:59:59").getTime();
+        clearInterval(timerInterval);
+
+        timerInterval = setInterval(() => {
+          const now = new Date().getTime();
+          const t = deadline - now;
+          if (t < 0) {
+            document.getElementById("deadline-timer").innerHTML = "CLOSED";
+            return;
+          }
+          const days = Math.floor(t / (1000 * 60 * 60 * 24));
+          const hrs = Math.floor(
+            (t % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const mins = Math.floor((t % (1000 * 60 * 60)) / (1000 * 60));
+          const secs = Math.floor((t % (1000 * 60)) / 1000);
+
+          document.getElementById("deadline-timer").innerHTML = `
+            <div class="countdown-box"><span class="countdown-val">${days}</span><span class="countdown-label">Days</span></div>
+            <div class="countdown-box"><span class="countdown-val">${hrs}</span><span class="countdown-label">Hrs</span></div>
+            <div class="countdown-box"><span class="countdown-val">${mins}</span><span class="countdown-label">Min</span></div>
+            <div class="countdown-box"><span class="countdown-val">${secs}</span><span class="countdown-label">Sec</span></div>`;
+        }, 1000);
+      }
+
+      function toggleAccordion(id) {
+        const item = document.getElementById(id);
+        const isOpen = item.classList.contains("active");
+        document
+          .querySelectorAll(".accordion-item")
+          .forEach((i) => i.classList.remove("active"));
+        if (!isOpen) item.classList.add("active");
+      }
+
+      function closeEvent() {
+        document.getElementById("event-view").classList.remove("active");
+        document.body.style.overflow = "auto";
+        document.body.classList.remove("event-active");
+        clearInterval(timerInterval);
+      }
+
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      function updateScrollButton() {
+        const evView = document.getElementById("event-view");
+        const pos = evView.classList.contains("active")
+          ? evView.scrollTop
+          : document.body.scrollTop || document.documentElement.scrollTop;
+        if (pos > 300) scrollTopBtn.classList.add("visible");
+        else scrollTopBtn.classList.remove("visible");
+      }
+      window.onscroll = updateScrollButton;
+      document.getElementById("event-view").onscroll = updateScrollButton;
+
+      function handleScrollToTop() {
+        const evView = document.getElementById("event-view");
+        if (evView.classList.contains("active"))
+          evView.scrollTo({ top: 0, behavior: "smooth" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      const title = document.getElementById("hero-title");
+      document.addEventListener("mousemove", (e) => {
+        const rect = title.getBoundingClientRect();
+        const x = e.clientX - rect.left,
+          y = e.clientY - rect.top;
+        if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+          title.style.setProperty("--x", `${x}px`);
+          title.style.setProperty("--y", `${y}px`);
+          title.style.transform = `perspective(1000px) rotateX(${(y - rect.height / 2) / 15}deg) rotateY(${(rect.width / 2 - x) / 15}deg) scale(1.05)`;
+        } else {
+          title.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        }
+      });
+    </script>
+  </body>
+</html>
